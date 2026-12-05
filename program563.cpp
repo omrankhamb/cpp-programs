@@ -10,7 +10,7 @@ using namespace std;
 
 void cyclePresentorNot(vector<int>arr [] , int data , int visited[])
 {
-    
+
 }
 
 void BFS(vector<int> arr[], int visited[], int data)

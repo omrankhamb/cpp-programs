@@ -42,7 +42,8 @@ void findRank(int u, int v, vector<int> &parent, vector<int> &rank)
     {
         parent[pu] = pv;
     }
-    else
+    else 
+    // if rank is same then add the two sets and set the rank which have the lowest rank and set to the highest rank
     {
         parent[pu] = pv;
         rank[pu]++;
@@ -85,8 +86,12 @@ void kruskal(vector<pair<int, int>> arr[], int vertex)
     // continue until the priority will not become empty
     while (!pq.empty())
     {
+        // weight if the node
         int wt = pq.top().first;
+        // First  node
         int u = pq.top().second.first;
+
+        // parent node
         int v = pq.top().second.second;
 
 

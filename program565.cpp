@@ -42,11 +42,11 @@ void findRank(int u, int v, vector<int> &parent, vector<int> &rank)
     {
         parent[pu] = pv;
     }
-    else 
+    else
     // if rank is same then add the two sets and set the rank which have the lowest rank and set to the highest rank
     {
         parent[pu] = pv;
-        rank[pu]++;
+        rank[pv]++;
     }
 }
 
@@ -59,7 +59,6 @@ void kruskal(vector<pair<int, int>> arr[], int vertex)
     // to find the rank of the element node
     vector<int> rank(vertex, 0);
 
-
     // to find the cost if the minimum spanning tree
     int cost = 0;
 
@@ -70,18 +69,16 @@ void kruskal(vector<pair<int, int>> arr[], int vertex)
         // set the parent in its own initially
     }
 
-
     // the priority queue is used for the find the minimum weight
     priority_queue<pair<int, pair<int, int>>, vector<pair<int, pair<int, int>>>, greater<pair<int, pair<int, int>>>> pq;
 
     for (int i = 0; i < vertex; i++)
     {
-        for (int j = 0; j < arr[vertex].size(); j++)
+        for (int j = 0; j < arr[i].size(); j++)
         {
             pq.push({arr[i][j].second, {i, arr[i][j].first}});
         }
     }
-
 
     // continue until the priority will not become empty
     while (!pq.empty())
@@ -94,11 +91,12 @@ void kruskal(vector<pair<int, int>> arr[], int vertex)
         // parent node
         int v = pq.top().second.second;
 
+        pq.pop();
 
         // if the parent not equal the find the rank
-        // the smaller tank change the parent 
+        // the smaller tank change the parent
         // set the higher rank as a parent
-        if (parent[u] != parent[v])
+        if (findParent(u, parent) != findParent(v, parent))
         {
             cost += wt;
             findRank(u, v, parent, rank);
@@ -156,7 +154,7 @@ void spanningTree(vector<pair<int, int>> arr[], vector<int> &isMst, vector<int> 
                 if (!isMst[arr[node][i].first])
                 {
                     // push in to the queue
-                    pq.push({arr[node][i].second, {arr[node][i].first, par}});
+                    pq.push({arr[node][i].second, {arr[node][i].first, node}});
                 }
             }
         }

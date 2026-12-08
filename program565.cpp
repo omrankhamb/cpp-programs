@@ -36,6 +36,8 @@ void findRank(int u, int v, vector<int> &parent, vector<int> &rank)
     // according to the parent then find the rank or set the rank
     if (rank[pu] > rank[pv])
     {
+
+        // if my rank is low then the node become the child of the another node
         parent[pv] = pu;
     }
     else if (rank[pv] > rank[pu])
@@ -44,7 +46,9 @@ void findRank(int u, int v, vector<int> &parent, vector<int> &rank)
     }
     else
     // if rank is same then add the two sets and set the rank which have the lowest rank and set to the highest rank
-    {
+    {// these condiditon is used wehn the rank is same
+
+        // if rank is same then make the parent are equal 
         parent[pu] = pv;
         rank[pv]++;
     }

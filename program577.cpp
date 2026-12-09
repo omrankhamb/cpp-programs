@@ -87,23 +87,23 @@ void createHeap(int *arr ,  int ts)
 
 int main()
 {
-    int size = 0;
-    int cs = 0;
+    // int size = 0;
+    // int cs = 0;
 
-    cout << "Enter the size of the heap : " << endl;
-    cin >> size;
+    // cout << "Enter the size of the heap : " << endl;
+    // cin >> size;
 
-    int *arr = new int[size];
-    int data = 0;
+    // int *arr = new int[size];
+    // int data = 0;
 
-    int Cnt = size;
-    while (Cnt)
-    {
+    // int Cnt = size;
+    // while (Cnt)
+    // {
 
-        cout << "enter teh ddata : " << endl;
-        cin >> data;
-        insertInHeap(arr, data, cs, size);
-    }
+    //     cout << "enter teh ddata : " << endl;
+    //     cin >> data;
+    //     insertInHeap(arr, data, cs, size);
+    // }
 
 
     int arr[] = {12 , 11 , 10 , 3 , 1 , 41 , 51};

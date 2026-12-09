@@ -82,7 +82,7 @@ vector<int> dijaktra(int v, vector<vector<int>> adj[], int S)
         pq.pop();
 
         // if the distance is fixed further change in distance is not possible minimum distance for node is found
-        // Exploare distance
+        // Explore distance
         if (explored[node] == 1)
         {
             continue;

@@ -6,7 +6,7 @@ using namespace std;
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /*
     Function : Kruskal algoritham
-    > in these methos we use the rank method to set use the disjoint set mechanism
+    > in these method we use the rank method to set use the disjoint set mechanism
     > first all the rank have one element
     > also we need the parent element
     > in these method we get the edge and find the parent if the parent are same them do nothing
@@ -138,6 +138,7 @@ void primsAlgoritham(vector<pair<int, int>> arr[], vector<int> &isMst, vector<in
                 {
                     // push the weight first , then the actual node and then the parent node
                     pq.push({arr[node][i].second, {arr[node][i].first, node}});
+                    // Do not here the parent of the prism algoritham
                 }
             }
         }

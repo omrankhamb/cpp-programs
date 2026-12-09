@@ -30,7 +30,6 @@ class faculty
             data[i] = NULL;
         }
     }
-
     // Fill the data in the linkedlist
 
     void fill()
